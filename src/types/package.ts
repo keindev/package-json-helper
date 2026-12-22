@@ -12,6 +12,7 @@ export enum Dependencies {
   // https://docs.npmjs.com/files/package.json#engines
   Engines = 'engines',
   // https://docs.npmjs.com/files/package.json#dependencies
+  // eslint-disable-next-line @typescript-eslint/no-shadow
   Dependencies = 'dependencies',
   // https://docs.npmjs.com/files/package.json#devdependencies
   DevDependencies = 'devDependencies',

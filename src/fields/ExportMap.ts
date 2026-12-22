@@ -1,4 +1,4 @@
-import { JSONValue } from '../types/base.js';
+import type { JSONValue } from '../types/base.js';
 import { Field } from './Field.js';
 
 // https://nodejs.org/api/packages.html#subpath-patterns
@@ -13,7 +13,11 @@ export class ExportMap extends Field {
 
   getSnapshot(): JSONValue {
     if (!this.map.size) return undefined;
-    if (this.map.size === 1) return this.map.values().next().value;
+    if (this.map.size === 1) {
+      const { value } = this.map.values().next();
+
+      return value instanceof ExportMap ? value.getSnapshot() : value;
+    }
 
     return [...this.map.entries()].reduce(
       (acc, [key, value]) => ({

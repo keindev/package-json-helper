@@ -4,6 +4,7 @@
 
 ## Properties
 
+- allowScripts: `Map<string, boolean>` - Dependencies that are permitted to run install scripts
 - author: `Person | undefined` - Author of the package
 - bin: `Map<string, string>` - The executable files that should be installed into the `PATH`
 - browser: `string | undefined` - Client-side module ID that is the primary entry point
@@ -28,6 +29,7 @@
 - man: `Set<string>` - Filenames to put in place for the `man` program to find
 - optionalDependencies: `Map<string, Dependency>` - Dependencies that are skipped if they fail to install
 - os: `Set<string>` - Operating systems the module runs on
+- overrides: `OverrideMap | undefined` - Packages and dependency-tree versions replaced during installation
 - peerDependencies: `Map<string, Dependency>` - Dependencies that will usually be required by the package user directly or via another dependency
 - peerDependenciesMeta: `Map<string, DependencyMeta>` - Indicate peer dependencies that are optional
 - private: `boolean` - If set to `true`, then npm will refuse to publish it

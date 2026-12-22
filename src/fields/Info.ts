@@ -1,4 +1,4 @@
-import { Maybe } from '../types/base.js';
+import type { Maybe } from '../types/base.js';
 import { cast } from '../utils/parsers.js';
 import { Link } from './Link.js';
 

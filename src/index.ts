@@ -12,5 +12,6 @@ export { Funding } from './fields/Funding.js';
 export { ImportMap } from './fields/ImportMap.js';
 export { Info } from './fields/Info.js';
 export { Link } from './fields/Link.js';
+export { OverrideMap } from './fields/OverrideMap.js';
 export { Person } from './fields/Person.js';
 export { Repository } from './fields/Repository.js';

@@ -1,4 +1,4 @@
-import { JSONValue } from '../types/base.js';
+import type { JSONValue } from '../types/base.js';
 import { Field } from './Field.js';
 
 /** This field lists some extra information related to the dependencies listed in the peerDependencies field. */
