@@ -1,6 +1,6 @@
 {
   "name": "package-json-helper",
-  "version": "6.2.2",
+  "version": "6.2.3",
   "description": "Helper for updating, comparing and fetching changes in package.json",
   "license": "MIT",
   "homepage": "https://github.com/keindev/package-json-helper#readme",
@@ -31,14 +31,14 @@
     "build": "run-s build:*",
     "build:ts": "rimraf dist && tsc --extendedDiagnostics",
     "generate": "npx changelog-guru generate --bump",
-    "prepare": "run-s prepare:*",
-    "prepare:config": "exit 0 && shared-config-pkg",
-    "prepare:husky": "husky",
     "lint": "run-s lint:*",
     "lint:code": "rimraf coverage && eslint src --ext .ts",
     "lint:spell": "cspell -c .vscode/cspell.json --no-summary \"**/*.{js,ts,tsx,md,yml,json}\"",
-    "test": "vitest run",
-    "release": "run-s prepare lint test build generate"
+    "prepare": "run-s prepare:*",
+    "prepare:config": "exit 0 && shared-config-pkg",
+    "prepare:husky": "husky",
+    "release": "run-s prepare lint test build generate",
+    "test": "vitest run"
   },
   "dependencies": {
     "execa": "10.2.1",
@@ -46,15 +46,15 @@
     "semver": "7.8.6"
   },
   "devDependencies": {
-    "@types/lodash.clonedeep": "4.5.9",
-    "@types/semver": "7.8.0",
     "@cspell/dict-en_us": "4.4.46",
     "@cspell/dict-en-gb": "5.0.41",
     "@cspell/dict-ru_ru": "2.3.6",
     "@eslint/js": "10.0.1",
     "@stylistic/eslint-plugin": "6.1.0",
     "@types/eslint-plugin-promise": "7.3.0",
+    "@types/lodash.clonedeep": "4.5.9",
     "@types/node": "26.6.12",
+    "@types/semver": "7.8.0",
     "@vitest/coverage-v8": "5.1.2",
     "@vitest/eslint-plugin": "1.6.28",
     "cspell": "10.7.0",
