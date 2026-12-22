@@ -11,8 +11,7 @@ import type { JSONObject, JSONValue, Maybe } from '../types/base.js';
 import { check, EMAIL_REGEXP, URL_REGEXP, validators } from './validators.js';
 import type { IValidator } from './validators.js';
 
-const PERSON_REGEXP =
-  /^(?<name>^[ 1-9_a-z-]+)(?<emailWrapper> <(?<email>[\w!#$%&'*+./=?^`{|}~-]+@[\da-z-]+(?:\.[\da-z-]+)*)>)?(?<urlWrapper> \((?<url>(?:\w+?:\/\/)?[\w\\-]+(?:\.[\w-]+)+[\w!#$&'()*+,./:;=?@[\]~-]+)\))?$/i;
+const PERSON_REGEXP = /^(?<name>[ 1-9_a-z-]+?)(?: <(?<email>[^<>]+)>)?(?: \((?<url>[^()]+)\))?$/i;
 
 type IParser<T> = (value: JSONValue) => Maybe<T>;
 type IParserWrapper<T> = (validators?: IValidator<NonNullable<T>>[]) => IParser<Maybe<T>>;
