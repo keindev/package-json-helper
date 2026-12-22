@@ -4,10 +4,12 @@ import { DependencyMeta } from '../fields/DependencyMeta.js';
 import { ExportMap } from '../fields/ExportMap.js';
 import { Funding } from '../fields/Funding.js';
 import { ImportMap } from '../fields/ImportMap.js';
+import { OverrideMap } from '../fields/OverrideMap.js';
 import { Person } from '../fields/Person.js';
 import { Repository } from '../fields/Repository.js';
-import { JSONObject, JSONValue, Maybe } from '../types/base.js';
-import { check, EMAIL_REGEXP, IValidator, URL_REGEXP, validators } from './validators.js';
+import type { JSONObject, JSONValue, Maybe } from '../types/base.js';
+import { check, EMAIL_REGEXP, URL_REGEXP, validators } from './validators.js';
+import type { IValidator } from './validators.js';
 
 const PERSON_REGEXP =
   /^(?<name>^[ 1-9_a-z-]+)(?<emailWrapper> <(?<email>[\w!#$%&'*+./=?^`{|}~-]+@[\da-z-]+(?:\.[\da-z-]+)*)>)?(?<urlWrapper> \((?<url>(?:\w+?:\/\/)?[\w\\-]+(?:\.[\w-]+)+[\w!#$&'()*+,./:;=?@[\]~-]+)\))?$/i;
@@ -67,6 +69,15 @@ export const cast = {
   },
   toStringMap: (data: JSONValue, map: Map<string, string>): void => {
     cast.toMap(data, map, (_, rawValue) => cast.toString(rawValue));
+  },
+  toBooleanMap: (data: JSONValue, map: Map<string, boolean>): void => {
+    const obj = cast.toObject(data);
+
+    if (obj) {
+      Object.entries(obj).forEach(([key, value]) => {
+        if (typeof value === 'boolean') map.set(key, value);
+      });
+    }
   },
   toDependencyMap: (data: JSONValue, map: Map<string, Dependency>): void => {
     cast.toMap(data, map, (key, rawValue) => {
@@ -241,5 +252,17 @@ export const cast = {
     }
 
     return new ImportMap({ map });
+  },
+  toOverridesMap: (data: JSONValue): OverrideMap => {
+    const map = new Map<string, string | OverrideMap>();
+    const overrides = cast.toObject(data);
+
+    if (overrides) {
+      Object.entries(overrides).forEach(([key, value]) => {
+        map.set(key, typeof value === 'string' ? value : cast.toOverridesMap(value));
+      });
+    }
+
+    return new OverrideMap({ map });
   },
 };

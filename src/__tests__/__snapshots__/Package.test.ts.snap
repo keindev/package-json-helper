@@ -1,6 +1,6 @@
-// Jest Snapshot v1, https://goo.gl/fbAQLP
+// Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
 
-exports[`Package Parse alternative 1`] = `
+exports[`Package > Parse alternative 1`] = `
 {
   "author": "Barney Rubble <b@rubble.com> (http://barnyrubble.tumblr.com/)",
   "bin": {
@@ -131,7 +131,7 @@ exports[`Package Parse alternative 1`] = `
 }
 `;
 
-exports[`Package Parse base 1`] = `
+exports[`Package > Parse base 1`] = `
 {
   "author": "Barney Rubble <b@rubble.com> (http://barnyrubble.tumblr.com/)",
   "bin": {

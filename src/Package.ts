@@ -4,8 +4,10 @@ import path from 'path';
 import semver from 'semver';
 
 import PackageBase from './core/PackageBase.js';
-import { CompareResult, JSONObject } from './types/base.js';
-import { ChangeType, Dependencies, IChange, ManagerType, Restriction } from './types/package.js';
+import { CompareResult } from './types/base.js';
+import type { JSONObject } from './types/base.js';
+import { ChangeType, Dependencies, ManagerType, Restriction } from './types/package.js';
+import type { IChange } from './types/package.js';
 import { DependenciesMapProps } from './types/properties.js';
 import { getChangeType, getLink, getRestrictionName, getVersion } from './utils/dependencies.js';
 

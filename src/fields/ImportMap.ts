@@ -1,4 +1,4 @@
-import { JSONValue } from '../types/base.js';
+import type { JSONValue } from '../types/base.js';
 import { Field } from './Field.js';
 
 // https://nodejs.org/api/packages.html#subpath-patterns

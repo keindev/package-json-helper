@@ -1,3 +1,5 @@
+import { describe, expect, it } from 'vitest';
+
 import Package from '../Package.js';
 import { Dependencies, Restriction } from '../types/package.js';
 import { DependenciesMapProps } from '../types/properties.js';
@@ -163,6 +165,28 @@ describe('Package', () => {
 
     expect(pkgAlternative.scope).toBe('scope');
     expect(data).toMatchSnapshot();
+  });
+
+  it('Parse npm overrides, workspaces and allowScripts', () => {
+    const overrides = {
+      foo: '$foo',
+      'bar@2.0.0': {
+        '.': '1.0.0',
+        foo: '1.0.0',
+        baz: {
+          qux: '2.0.0',
+        },
+      },
+    };
+    const allowScripts = {
+      'canvas@1.2.3': true,
+      telemetry: false,
+    };
+    const workspaces = ['./packages/*'];
+    const pkg = new Package({ overrides, allowScripts, workspaces });
+
+    expect(pkg.json).toMatchObject({ overrides, allowScripts, workspaces });
+    expect(pkg.allowScripts.get('telemetry')).toBe(false);
   });
 
   it('Check missing dependencies', () => {

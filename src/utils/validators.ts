@@ -1,6 +1,6 @@
 import semver from 'semver';
 
-import { JSONObject } from '../types/base.js';
+import type { JSONObject } from '../types/base.js';
 
 export type IValidator<T> = (value: T) => true | string;
 type IValidatorCallback<T, K> = (value: T, ...props: K[]) => boolean;
@@ -35,6 +35,5 @@ export const validators = {
   isEnum: validator((value: string, variations: string[]) => variations.includes(value)),
   hasValidLength: validator((value: string, max?: number) => value.length <= (max ?? Number.MAX_VALUE)),
   hasProperties: validator((value: JSONObject, properties: string[]) =>
-    properties.every(name => Object.prototype.hasOwnProperty.call(value, name))
-  ),
+    properties.every(name => Object.prototype.hasOwnProperty.call(value, name))),
 };

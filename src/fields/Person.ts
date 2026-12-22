@@ -1,4 +1,4 @@
-import { JSONValue } from '../types/base.js';
+import type { JSONValue } from '../types/base.js';
 import { Info } from './Info.js';
 
 export class Person extends Info {

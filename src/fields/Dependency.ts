@@ -1,6 +1,6 @@
 import semver from 'semver';
 
-import { JSONValue, Maybe } from '../types/base.js';
+import type { JSONValue, Maybe } from '../types/base.js';
 import { Field } from './Field.js';
 
 export class Dependency extends Field {

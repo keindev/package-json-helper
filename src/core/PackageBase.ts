@@ -5,17 +5,20 @@ import { ExportMap } from '../fields/ExportMap.js';
 import { Field } from '../fields/Field.js';
 import { Funding } from '../fields/Funding.js';
 import { ImportMap } from '../fields/ImportMap.js';
+import { OverrideMap } from '../fields/OverrideMap.js';
 import { Person } from '../fields/Person.js';
 import { Repository } from '../fields/Repository.js';
-import { JSONObject, JSONValue } from '../types/base.js';
+import type { JSONObject, JSONValue } from '../types/base.js';
 import { DependenciesMapPropsMap, StringListPropsMap, StringMapPropsMap, StringPropsMap } from '../types/maps.js';
-import { IPackageProps } from '../types/properties.js';
+import type { IPackageProps } from '../types/properties.js';
 import { cast } from '../utils/parsers.js';
 import AbstractPackage from './AbstractPackage.js';
 
 const TAB_WIDTH = 2;
 
 class PackageBase extends AbstractPackage implements IPackageProps {
+  /** Dependencies that are permitted to run install scripts. */
+  allowScripts = new Map<string, boolean>();
   /** Author of the package */
   author?: Person;
   /** The executable files that should be installed into the `PATH`. */
@@ -64,6 +67,8 @@ class PackageBase extends AbstractPackage implements IPackageProps {
   optionalDependencies = new Map<string, Dependency>();
   /** Operating systems the module runs on. */
   os = new Set<string>();
+  /** Packages and dependency-tree versions replaced during installation. */
+  overrides?: OverrideMap;
   /** Dependencies that will usually be required by the package user directly or via another dependency. */
   peerDependencies = new Map<string, Dependency>();
   /** Indicate peer dependencies that are optional. */
@@ -112,6 +117,7 @@ class PackageBase extends AbstractPackage implements IPackageProps {
         man: this.man,
         repository: this.repository,
         config: this.config,
+        allowScripts: this.allowScripts,
         publishConfig: this.publishConfig,
         os: this.os,
         cpu: this.cpu,
@@ -123,6 +129,7 @@ class PackageBase extends AbstractPackage implements IPackageProps {
         peerDependenciesMeta: this.peerDependenciesMeta,
         bundledDependencies: this.bundledDependencies,
         optionalDependencies: this.optionalDependencies,
+        overrides: this.overrides,
       },
       (key: string, value: JSONValue): JSONValue => {
         if (value === null || ((typeof value === 'string' || Array.isArray(value)) && !value.length)) return undefined;
@@ -159,11 +166,13 @@ class PackageBase extends AbstractPackage implements IPackageProps {
     this.publishConfig = cast.toPublishConfig(data.publishConfig);
     this.exports = cast.toExportsMap(data.exports);
     this.imports = cast.toImportsMap(data.imports);
+    this.overrides = cast.toOverridesMap(data.overrides);
 
     StringPropsMap.forEach(name => (this[name] = cast.toString(data[name])));
     StringListPropsMap.forEach(name => cast.toSet(data[name], this[name]));
     StringMapPropsMap.forEach(name => cast.toStringMap(data[name], this[name]));
     DependenciesMapPropsMap.forEach(name => cast.toDependencyMap(data[name], this[name]));
+    cast.toBooleanMap(data.allowScripts, this.allowScripts);
   }
 }
 
