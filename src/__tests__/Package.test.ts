@@ -216,6 +216,12 @@ describe('Package', () => {
     expect(contributor?.url).toBe(SAMPLE_URL);
   });
 
+  it('Reject malformed person with repeated hyphens', () => {
+    const author = `${'-'.repeat(10_000)} <`;
+
+    expect(() => new Package({ author })).toThrow('Person name is required field');
+  });
+
   it('Check wrong version dependencies', () => {
     expect(
       pkgBase.getWrongVersionDependencies(
