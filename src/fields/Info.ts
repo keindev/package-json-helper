@@ -1,5 +1,5 @@
 import type { Maybe } from '../types/base.js';
-import { cast } from '../utils/parsers.js';
+import { toEmail } from '../utils/scalars.js';
 import { Link } from './Link.js';
 
 export abstract class Info extends Link {
@@ -16,6 +16,6 @@ export abstract class Info extends Link {
   }
 
   set email(value: Maybe<string>) {
-    this.#email = typeof value === 'string' ? cast.toEmail(value) : value;
+    this.#email = typeof value === 'string' ? toEmail(value) : value;
   }
 }

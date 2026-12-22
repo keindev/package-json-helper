@@ -8,42 +8,19 @@ import { OverrideMap } from '../fields/OverrideMap.js';
 import { Person } from '../fields/Person.js';
 import { Repository } from '../fields/Repository.js';
 import type { JSONObject, JSONValue, Maybe } from '../types/base.js';
-import { check, EMAIL_REGEXP, URL_REGEXP, validators } from './validators.js';
-import type { IValidator } from './validators.js';
+import { parsers, toArray, toEmail, toObject, toString, toUrl } from './scalars.js';
+import { validators } from './validators.js';
 
 const PERSON_REGEXP = /^(?<name>[ 1-9_a-z-]+?)(?: <(?<email>[^<>]+)>)?(?: \((?<url>[^()]+)\))?$/i;
 
-type IParser<T> = (value: JSONValue) => Maybe<T>;
-type IParserWrapper<T> = (validators?: IValidator<NonNullable<T>>[]) => IParser<Maybe<T>>;
-
-const parser = <T>(fn: IParser<T>): IParserWrapper<T> => {
-  const wrapper = (validationList?: IValidator<NonNullable<T>>[]): IParser<Maybe<T>> => {
-    const callback = (rawValue: JSONValue): Maybe<T> => {
-      const value = fn(rawValue);
-
-      return validationList && value !== undefined && value !== null
-        ? check(value as NonNullable<T>, validationList)
-        : value;
-    };
-
-    return callback;
-  };
-
-  return wrapper;
-};
-
-export const parsers = {
-  getString: parser((v: JSONValue) => (typeof v === 'string' ? v : undefined)),
-  getArray: parser((v: JSONValue) => (Array.isArray(v) ? v : [])),
-  getObject: parser((v: JSONValue) => (typeof v === 'object' && !Array.isArray(v) && v !== null ? v : {})),
-};
+export { parsers } from './scalars.js';
 
 export const cast = {
-  toString: parsers.getString(),
-  toObject: parsers.getObject(),
-  toArray: parsers.getArray(),
-  toUrl: parsers.getString([validators.isMatchesRegExp("Url can't contain any non-URL-safe characters", URL_REGEXP)]),
-  toEmail: parsers.getString([validators.isMatchesRegExp('Email address is not valid', EMAIL_REGEXP)]),
+  toString,
+  toObject,
+  toArray,
+  toUrl,
+  toEmail,
   toMap: <T>(data: JSONValue, map: Map<string, T>, callback: (key: string, rawValue: JSONValue) => T): void => {
     const obj = cast.toObject(data);
 
