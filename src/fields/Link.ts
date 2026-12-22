@@ -1,5 +1,5 @@
 import type { Maybe } from '../types/base.js';
-import { cast } from '../utils/parsers.js';
+import { toUrl } from '../utils/scalars.js';
 import { Field } from './Field.js';
 
 export abstract class Link extends Field {
@@ -16,6 +16,6 @@ export abstract class Link extends Field {
   }
 
   set url(value: Maybe<string>) {
-    this.#url = typeof value === 'string' ? cast.toUrl(value) : undefined;
+    this.#url = typeof value === 'string' ? toUrl(value) : undefined;
   }
 }
